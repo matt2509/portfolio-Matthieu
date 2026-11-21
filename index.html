@@ -293,7 +293,6 @@
         <div class="nav-group" id="competency-nav"></div>
         <a class="nav-link nav-board-mobile" href="#dashboard">Compétences</a>
       </nav>
-    
     </aside>
 
     <div>
@@ -359,8 +358,7 @@
               </div>
               <label class="drop resource-drop" id="cv-drop">
                 <strong id="cv-choose">Déposer mon CV</strong>
-                <span class="note">Choisis ou dépose un fichier PDF.</span>
-                <input type="file" id="cv-input" accept="application/pdf,.pdf" aria-labelledby="cv-choose" aria-describedby="cv-storage">
+                <input type="file" id="cv-input" accept="application/pdf,.pdf" aria-labelledby="cv-choose">
               </label>
               <p class="note resource-feedback" id="cv-feedback" role="status" hidden></p>
             </section>
@@ -388,10 +386,9 @@
             </div>
             <label class="drop resource-drop" id="video-drop">
               <strong id="video-choose">Déposer ma vidéo</strong>
-              <span class="note">Choisis ou dépose un fichier vidéo. Format conseillé&nbsp;: MP4.</span>
-              <input type="file" id="video-input" accept="video/*,.mp4,.webm,.mov,.m4v,.ogv" aria-labelledby="video-choose" aria-describedby="video-storage">
+              <span class="note">Format conseillé&nbsp;: MP4.</span>
+              <input type="file" id="video-input" accept="video/*,.mp4,.webm,.mov,.m4v,.ogv" aria-labelledby="video-choose">
             </label>
-
             <p class="note resource-feedback" id="video-feedback" role="status" hidden></p>
           </section>
         </div>
@@ -658,10 +655,9 @@
                 <h2 id="draft-title"><label for="draft">Ma rédaction</label></h2>
                 <span class="saved" id="saved" role="status"></span>
               </div>
-             
+              <textarea id="draft"></textarea>
               <div class="count-row">
                 <span id="word-count"></span>
-                <span id="draft-note">Modifications enregistrées dans ce navigateur.</span>
               </div>
             </section>
             <section class="panel block" aria-labelledby="pdf-title">
@@ -760,7 +756,6 @@
       zone.innerHTML = `
         <label class="drop" id="pdf-drop">
           <strong>Choisir un PDF</strong>
-          <span class="note">Tu peux aussi déposer le fichier ici.</span>
           <input type="file" id="pdf-input" accept="application/pdf,.pdf" aria-describedby="pdf-error">
         </label>
         <p class="error note" id="pdf-error" role="status" hidden></p>`;
