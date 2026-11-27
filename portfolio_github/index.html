@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de compétences de Matthieu INAL en BUT3 GEII, parcours Électronique et systèmes embarqués.">
+  <title>Tableau de bord · Matthieu INAL</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f5f7fb;
+      --paper: #fff;
+      --text: #182338;
+      --muted: #515f76;
+      --line: #dce3ef;
+      --line-soft: #e9edf4;
+      --accent: #2745ae;
+      --accent-soft: #eaf0ff;
+      --hover: #f2f5fb;
+      --radius: 14px;
+      --font: "Segoe UI", system-ui, sans-serif;
+      --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-width: 0; background: var(--canvas); color: var(--text); font: 1rem/1.5 var(--font); }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 720; letter-spacing: -.045em; }
+    h2 { font-size: 1.35rem; font-weight: 690; letter-spacing: -.025em; }
+    h3 { font-size: 1.075rem; font-weight: 680; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    button, textarea, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .skip-link { position: fixed; z-index: 2; top: 1rem; left: 1rem; padding: .65rem 1rem; background: var(--paper); transform: translateY(-200%); }
+    .skip-link:focus { transform: none; }
+    .muted { color: var(--muted); }
+
+    .layout { display: grid; min-height: 100vh; grid-template-columns: 14.375rem minmax(0, 1fr); }
+    .rail {
+      position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: auto;
+      display: flex; flex-direction: column; gap: 1.9rem;
+      padding: 1.5rem 1rem 1rem; border-right: 1px solid var(--line); background: var(--paper);
+    }
+    .brand { display: flex; align-items: center; gap: .7rem; padding: .32rem .4rem; color: var(--text); text-decoration: none; }
+    .monogram {
+      display: grid; place-items: center; flex: 0 0 2.5rem; height: 2.5rem;
+      border-radius: 10px; background: var(--accent); color: white; font-size: .9rem; font-weight: 700; letter-spacing: .025em;
+    }
+    .brand strong, .brand small, .rail-footer strong, .rail-footer span { display: block; }
+    .brand strong { font-size: .975rem; }
+    .brand small, .rail-footer span { color: var(--muted); font-size: .8125rem; }
+    .rail-nav { display: grid; gap: .35rem; }
+    .nav-group { display: grid; gap: .2rem; margin: .8rem 0; }
+    .nav-caption { margin: 0 .7rem .25rem; color: var(--muted); font-size: .8125rem; font-weight: 650; }
+    .nav-link {
+      display: flex; align-items: center; gap: .6rem; min-height: 2.7rem; padding: .4rem .7rem;
+      border: 1px solid transparent; border-radius: 8px; color: var(--text); font-size: .9375rem; text-decoration: none;
+    }
+    .nav-link:hover { background: var(--hover); }
+    .nav-link[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+    .nav-code { color: var(--muted); font: .8125rem var(--mono); }
+    .nav-link[aria-current] .nav-code { color: var(--accent); }
+    .nav-board-mobile { display: none; }
+    .rail-footer { margin-top: auto; padding: .95rem .55rem .2rem; border-top: 1px solid var(--line-soft); }
+    .rail-footer strong { font-size: .9rem; }
+
+    .topbar { min-height: 4.25rem; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .topbar-inner, .content { width: min(100%, 85rem); margin-inline: auto; padding-inline: clamp(1.25rem, 3.3vw, 3.25rem); }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: inherit; }
+    .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; color: var(--muted); font-size: .875rem; }
+    .crumbs a { color: var(--muted); }
+    .crumbs [aria-current] { color: var(--text); font-weight: 600; }
+    .year { flex: none; border: 1px solid var(--line); border-radius: 6px; padding: .24rem .57rem; color: var(--muted); font-size: .8125rem; font-weight: 600; }
+    .content { padding-block: clamp(1.65rem, 4vw, 2.8rem) 3rem; }
+    .page-head { display: grid; gap: .55rem; margin-bottom: 1.7rem; }
+    .page-head p { color: var(--muted); }
+    .page-head .meta-line { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-bottom: .2rem; }
+    .code-chip {
+      display: inline-grid; place-items: center; min-width: 2.45rem; min-height: 2rem; padding: .28rem .5rem;
+      border-radius: 7px; background: var(--accent-soft); color: var(--accent); font: 650 .875rem var(--mono);
+    }
+    .level { color: var(--muted); font-size: .875rem; font-weight: 600; white-space: nowrap; }
+
+    .dashboard-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-bottom: 1.2rem; }
+    .dashboard-link {
+      display: grid; align-content: start; gap: .28rem; padding: .95rem 1.1rem;
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--accent-soft);
+      color: var(--accent); text-decoration: none;
+    }
+    .dashboard-link strong { font-size: 1.125rem; font-weight: 700; }
+    .dashboard-link span { color: var(--muted); font-size: .9375rem; }
+    .dashboard-link:hover { border-color: var(--accent); }
+    .dashboard-link:hover strong { text-decoration: underline; text-underline-offset: .16em; }
+
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+    .metric, .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+    .metric { display: flex; flex-direction: column; gap: .24rem; padding: .85rem 1.05rem; }
+    .metric dt { color: var(--muted); font-size: .875rem; font-weight: 600; }
+    .metric dd { font-size: 1.92rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.25; font-variant-numeric: tabular-nums; }
+    .metric dd span { color: var(--muted); font-size: 1.05rem; font-weight: 550; letter-spacing: 0; }
+    .board { margin-top: 1.85rem; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .95rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .filter {
+      display: inline-flex; align-items: center; gap: .38rem; min-height: 2.25rem; padding: .24rem .57rem;
+      border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted);
+      font-size: .875rem; font-weight: 600;
+    }
+    .filter:hover { background: var(--hover); }
+    .filter[aria-pressed="true"] { border-color: #d7e1fa; background: var(--accent-soft); color: var(--accent); }
+    .filter-count { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+    .board-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .competency { min-width: 0; overflow: visible; }
+    .competency-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .65rem; padding: 1rem 1rem .8rem; }
+    .competency-head h3 { min-width: 0; }
+    .competency-head a { display: inline-flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; border-radius: 8px; }
+    .competency-head a:hover .competency-name { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+    .competency-head .level { align-self: center; }
+    .ac-list { margin: 0; padding: 0; list-style: none; }
+    .ac-list li { border-top: 1px solid var(--line-soft); }
+    .ac-row {
+      display: grid; grid-template-columns: 4.15rem minmax(0, 1fr) auto; align-items: center; gap: .45rem .65rem;
+      min-height: 3.68rem; padding: .63rem 1rem; color: var(--text); text-decoration: none;
+    }
+    .ac-list li:last-child .ac-row { border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px); }
+    .ac-row:hover { background: var(--hover); }
+    .ac-row:hover .ac-title { color: var(--accent); text-decoration: underline; text-underline-offset: .17em; }
+    .ac-code { color: var(--accent); font: .8125rem var(--mono); }
+    .ac-title { font-size: .9375rem; font-weight: 560; line-height: 1.35; overflow-wrap: anywhere; }
+    .ac-tags { display: flex; align-items: flex-end; flex-direction: column; gap: .24rem; }
+    :is(.pill, .battery-level) { --status-ink: #465771; --status-bg: #edf1f7; }
+    :is(.pill, .battery-level)[data-s="1"] { --status-ink: #744408; --status-bg: #fff0d2; }
+    :is(.pill, .battery-level)[data-s="2"] { --status-ink: #2443a1; --status-bg: #eaf0ff; }
+    :is(.pill, .battery-level)[data-s="3"] { --status-ink: #195d42; --status-bg: #e3f4ea; }
+    .pill {
+      display: inline-flex; align-items: center; justify-content: center; padding: .17rem .52rem; border-radius: 6px;
+      color: var(--status-ink); background: var(--status-bg); font-size: .8125rem; font-weight: 650; line-height: 1.4; white-space: nowrap;
+    }
+    .battery-level {
+      display: inline-flex; align-items: center; gap: .45rem; color: var(--status-ink);
+      font-size: .8125rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .battery-icon {
+      position: relative; display: block; flex: 0 0 1.55rem; height: .85rem;
+      padding: 1px; border: 1.5px solid currentColor; border-radius: 3px;
+    }
+    .battery-icon::after {
+      content: ""; position: absolute; left: calc(100% + 1px); top: 50%; width: .2rem; height: .32rem;
+      transform: translateY(-50%); border-radius: 0 2px 2px 0; background: currentColor;
+    }
+    .battery-fill { display: block; width: var(--charge); height: 100%; border-radius: 1px; background: currentColor; }
+    .illustrated { color: #195d42; font-size: .8125rem; font-weight: 600; }
+    .empty { padding: 1rem; color: var(--muted); }
+    .board-note { margin-top: .8rem; color: var(--muted); font-size: .875rem; }
+
+    .comp-list { max-width: 58rem; overflow: visible; }
+    .comp-list h2 { padding: 1rem; }
+    .comp-list .ac-row { min-height: 4rem; }
+    .detail-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: .95rem; }
+    .stack { display: grid; gap: .95rem; min-width: 0; }
+    .block { display: grid; align-content: start; gap: .85rem; min-width: 0; padding: clamp(.95rem, 2vw, 1.3rem); }
+    .block > p, .block ul { color: var(--muted); }
+    .field-head, .count-row, .file-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .8rem; }
+    .field-head, .count-row { justify-content: space-between; }
+    .count-row, .note { color: var(--muted); font-size: .875rem; }
+    .saved { color: var(--muted); font-size: .875rem; }
+    .saved[data-error="true"], .error { color: #8b2c19; }
+    textarea {
+      display: block; width: 100%; min-height: 14rem; resize: vertical; border: 1px solid var(--line);
+      border-radius: 9px; padding: .75rem .85rem; background: var(--canvas); color: var(--text); line-height: 1.55;
+    }
+    textarea::placeholder { color: var(--muted); opacity: 1; }
+    .status-options { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .action {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 2.55rem; padding: .35rem .65rem;
+      border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--text);
+      font-size: .875rem; font-weight: 600; text-decoration: none;
+    }
+    .action:hover { border-color: #abb9d1; background: var(--hover); }
+    .action[aria-pressed="true"], .action-primary { border-color: #c9d6f6; background: var(--accent-soft); color: var(--accent); }
+    .check { display: flex; align-items: flex-start; gap: .55rem; font-size: .9375rem; cursor: pointer; }
+    .check input { width: 1rem; height: 1rem; margin: .21rem 0 0; accent-color: var(--accent); }
+    .criteria { display: grid; gap: .52rem; margin: 0; padding-left: 1.15rem; font-size: .9375rem; }
+    .criteria li::marker { color: var(--accent); }
+    .drop {
+      position: relative; display: grid; gap: .24rem; padding: .9rem; border: 1px dashed #a8b7d0;
+      border-radius: 8px; background: var(--canvas); cursor: pointer;
+    }
+    .drop:hover, .drop.over { background: var(--accent-soft); }
+    .drop:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .file-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; }
+    .file-name { min-width: 0; overflow-wrap: anywhere; }
+    .file-card + .note, .drop + .error { margin-top: .55rem; }
+
+    .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .profile-info { grid-column: 1 / -1; }
+    .profile-details { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: .9rem; }
+    .profile-details dt { margin-bottom: .15rem; color: var(--muted); font-size: .875rem; font-weight: 600; }
+    .resource-action:not([hidden]) { justify-self: start; }
+    .resource-drop { max-width: 34rem; }
+    .resource-drop:has(input:disabled) { cursor: progress; }
+    .resource-feedback { overflow-wrap: anywhere; }
+    .video-panel { max-width: 55rem; }
+    .video-player {
+      display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 65vh;
+      background: #121b2a; border-radius: 8px;
+    }
+
+    @media (max-width: 1120px) {
+      .layout { grid-template-columns: 12.5rem minmax(0, 1fr); }
+      .ac-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .ac-code { grid-column: 1; }
+      .ac-title { grid-column: 1; }
+      .ac-tags { grid-column: 2; grid-row: 1 / 3; }
+      .comp-list .ac-row { grid-template-columns: 4.15rem minmax(0, 1fr) auto; }
+      .comp-list .ac-title, .comp-list .ac-tags { grid-column: auto; grid-row: auto; }
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .rail { position: static; height: auto; display: grid; gap: .55rem; padding: .65rem 1.2rem; border-right: 0; border-bottom: 1px solid var(--line); }
+      .rail-nav { display: flex; flex-wrap: wrap; }
+      .rail-footer, .nav-group { display: none; }
+      .nav-board-mobile { display: flex; }
+      .topbar { min-height: 3.1rem; }
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .rail { padding-inline: .75rem; }
+      .topbar-inner, .content { padding-inline: 1rem; }
+      .dashboard-links, .board-grid, .profile-grid { grid-template-columns: 1fr; }
+      .metrics { gap: .4rem; }
+      .metric { padding: .58rem .47rem; }
+      .metric dt { font-size: .8125rem; line-height: 1.3; overflow-wrap: anywhere; }
+      .metric dd { font-size: 1.55rem; }
+      .metric dd span { font-size: .86rem; }
+      .filters { gap: .15rem; }
+      .filter { padding-inline: .42rem; }
+      .comp-list .ac-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .comp-list .ac-title { grid-column: 1; }
+      .comp-list .ac-tags { grid-column: 2; grid-row: 1 / 3; }
+      .profile-details { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 385px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric:first-child { grid-column: 1 / -1; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --canvas: #111927;
+        --paper: #192335;
+        --text: #edf2fa;
+        --muted: #b1bfd4;
+        --line: #35445c;
+        --line-soft: #2b3950;
+        --accent: #b3c5ff;
+        --accent-soft: #283959;
+        --hover: #22324a;
+      }
+      .monogram { color: #192335; }
+      .filter[aria-pressed="true"], .action[aria-pressed="true"], .action-primary { border-color: #526a9b; }
+      :is(.pill, .battery-level) { --status-ink: #d1dbec; --status-bg: #2b3a51; }
+      :is(.pill, .battery-level)[data-s="1"] { --status-ink: #ffe1a5; --status-bg: #4b3419; }
+      :is(.pill, .battery-level)[data-s="2"] { --status-ink: #c5d1ff; --status-bg: #293b66; }
+      :is(.pill, .battery-level)[data-s="3"] { --status-ink: #a6edcc; --status-bg: #224439; }
+      .illustrated { color: #a6edcc; }
+      .saved[data-error="true"], .error { color: #ffb5a3; }
+    }
+    @media print {
+      :root { color-scheme: light; --canvas: #fff; --paper: #fff; --text: #182338; --muted: #515f76; --line: #dce3ef; --line-soft: #e9edf4; --accent: #2745ae; }
+      .layout { display: block; }
+      .rail, .topbar, .filters, .skip-link { display: none; }
+      .content { padding: 0; }
+      .panel, .metric { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenu" class="skip-link" id="skip-link">Aller au contenu</a>
+  <div class="layout">
+    <aside class="rail">
+      <a class="brand" href="#">
+        <span class="monogram" aria-hidden="true">MI</span>
+        <span><strong>Matthieu INAL</strong><small>BUT3 GEII · ESE</small></span>
+      </a>
+      <nav class="rail-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="#" data-nav="home">Tableau de bord</a>
+        <a class="nav-link" href="#profil" data-nav="profile">Profil et CV</a>
+        <a class="nav-link" href="#video" data-nav="video">Vidéo</a>
+        <div class="nav-group" id="competency-nav"></div>
+        <a class="nav-link nav-board-mobile" href="#dashboard">Compétences</a>
+      </nav>
+    </aside>
+
+    <div>
+      <header class="topbar">
+        <div class="topbar-inner">
+          <nav class="crumbs" id="crumbs" aria-label="Fil d’Ariane"></nav>
+          <span class="year">2026–2027</span>
+        </div>
+      </header>
+
+      <main class="content" id="contenu" tabindex="-1">
+        <div id="view-home">
+          <header class="page-head">
+            <h1 tabindex="-1">Tableau de bord</h1>
+            <p>Portfolio de compétences · Électronique et systèmes embarqués</p>
+          </header>
+          <nav class="dashboard-links" aria-label="Accès au profil et à la vidéo">
+            <a class="dashboard-link" href="#profil">
+              <strong>Profil et CV</strong>
+              <span>Parcours, savoir-être et dépôt du CV en PDF</span>
+            </a>
+            <a class="dashboard-link" href="#video">
+              <strong>Vidéo</strong>
+              <span>Déposer ou lire la capsule de présentation de 3 minutes</span>
+            </a>
+          </nav>
+          <dl class="metrics" id="metrics"></dl>
+          <section class="board" id="dashboard" aria-labelledby="board-title">
+            <div class="section-head">
+              <h2 id="board-title">Compétences</h2>
+              <div class="filters" id="filters" role="group" aria-label="Filtrer par avancement"></div>
+            </div>
+            <div class="board-grid" id="board-grid"></div>
+            <p class="board-note">Objectif du portfolio&nbsp;: illustrer six AC répartis sur les quatre compétences.</p>
+          </section>
+        </div>
+
+        <div id="view-comp" hidden></div>
+        <div id="view-ac" hidden></div>
+
+        <div id="view-profile" hidden>
+          <header class="page-head">
+            <h1 tabindex="-1">Profil et CV</h1>
+            <p>Matthieu INAL · Alternant en BUT3 GEII</p>
+          </header>
+          <div class="profile-grid">
+            <section class="panel block profile-info">
+              <h2>Parcours</h2>
+              <dl class="profile-details">
+                <div><dt>Formation</dt><dd>BUT3 Génie électrique et informatique industrielle, parcours Électronique et systèmes embarqués</dd></div>
+                <div><dt>Entreprise Alternance</dt><dd>Suez (Gaz et Eaux)</dd></div>
+                <div><dt>Tuteur portfolio</dt><dd>E. GAVIGNET</dd></div>
+              </dl>
+            </section>
+            <section class="panel block" id="cv" aria-labelledby="cv-title">
+              <h2 id="cv-title">Mon CV</h2>
+              <div class="file-card" id="cv-current" hidden>
+                <strong class="file-name" id="cv-name"></strong>
+                <div class="file-actions">
+                  <a class="action action-primary" id="cv-link" target="_blank" rel="noopener">Consulter le CV</a>
+                  <button class="action" type="button" id="cv-remove" hidden>Retirer</button>
+                </div>
+              </div>
+              <label class="drop resource-drop" id="cv-drop">
+                <strong id="cv-choose">Déposer mon CV</strong>
+                <input type="file" id="cv-input" accept="application/pdf,.pdf" aria-labelledby="cv-choose">
+              </label>
+              <p class="note resource-feedback" id="cv-feedback" role="status" hidden></p>
+            </section>
+            <section class="panel block">
+              <h2>Savoir-être</h2>
+              <ul class="criteria" id="soft-skills" hidden></ul>
+              <p id="skills-placeholder">Savoir-être à renseigner.</p>
+            </section>
+          </div>
+        </div>
+
+        <div id="view-video" hidden>
+          <header class="page-head">
+            <h1 tabindex="-1">Capsule vidéo</h1>
+            <p>Présentation de 3 minutes à destination d’un recruteur technique.</p>
+          </header>
+          <section class="panel block video-panel" aria-labelledby="video-title">
+            <h2 id="video-title">Ma vidéo</h2>
+            <video class="video-player" id="video-player" controls playsinline preload="metadata" aria-label="Capsule vidéo de présentation" hidden></video>
+            <p class="note error" id="video-playback-error" role="status" hidden>Le navigateur ne peut pas lire ce fichier vidéo.</p>
+            <a class="action action-primary resource-action" id="video-link" target="_blank" rel="noopener" hidden>Voir la vidéo</a>
+            <div class="file-card" id="video-current" hidden>
+              <strong class="file-name" id="video-name"></strong>
+              <button class="action" type="button" id="video-remove" hidden>Retirer</button>
+            </div>
+            <label class="drop resource-drop" id="video-drop">
+              <strong id="video-choose">Déposer ma vidéo</strong>
+              <span class="note">Format conseillé&nbsp;: MP4.</span>
+              <input type="file" id="video-input" accept="video/*,.mp4,.webm,.mov,.m4v,.ogv" aria-labelledby="video-choose">
+            </label>
+            <p class="note resource-feedback" id="video-feedback" role="status" hidden></p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <noscript><p class="content">Active JavaScript pour consulter le tableau de bord et les fiches.</p></noscript>
+
+  <!-- Contenu visible sur GitHub Pages. Renseigner les chemins relatifs ou les liens HTTPS.
+       Exemple de fiche dans "acs" :
+       "AC31.01": { "text": "Mon analyse…", "s": 2, "i": true, "pdf": "preuves/ac31-01.pdf" }
+       Statuts s : 0 = Vide, 1 = En chantier, 2 = Fait, 3 = Validé. i = AC illustré. -->
+  <script type="application/json" id="portfolio-publication">
+  {
+  "cv": "",
+  "savoirEtre": [],
+  "video": "",
+  "acs": {
+    "AC32.01": {
+      "s": 2,
+      "i": true,
+      "pdf": "preuves/ac32-01.pdf"
+    }
+  }
+}
+  </script>
+  <script>
+  (() => {
+    'use strict';
+
+    const COMPS = [
+      { id: 'C1', short: 'Concevoir', title: 'Concevoir la partie GEII d’un système', level: 3, acs: [
+        { code: 'AC31.01', title: 'Contribuer à la rédaction d’un cahier des charges', crit: [
+          'Identifier les besoins du client avec méthode et une communication adaptée',
+          'Rédiger en détail les fonctions de service et de contrainte, en accord avec le client'] },
+        { code: 'AC31.02', title: 'Prouver la pertinence de ses choix technologiques', crit: [
+          'Argumenter chaque choix de façon structurée, précise et compréhensible',
+          'Rester en adéquation avec le cahier des charges : coûts et délais, fiabilité, normes, impact environnemental, veille et obsolescence'] },
+        { code: 'AC31.03', title: 'Rédiger un dossier de conception', crit: [
+          'Dossier structuré, clair, détaillé et complet',
+          'En adéquation avec le cahier des charges'] }
+      ] },
+      { id: 'C2', short: 'Vérifier', title: 'Vérifier la partie GEII d’un système', level: 3, acs: [
+        { code: 'AC32.01', title: 'Évaluer la cause racine d’un dysfonctionnement', crit: [
+          'Identifier précisément les conditions d’apparition du défaut',
+          'Isoler le bloc ou sous-système responsable, en justifiant ce qui fonctionne',
+          'Dire s’il s’agit d’une erreur de conception ou de réalisation'] },
+        { code: 'AC32.02', title: 'Proposer une solution corrective à un dysfonctionnement', crit: [
+          'Erreur de réalisation : solution adéquate, avec enjeux économiques, environnementaux et réglementaires',
+          'Erreur de conception : pistes de solution judicieuses',
+          'Présentation argumentée des solutions'] },
+        { code: 'AC32.03', title: 'Produire une procédure d’essais pour valider la conformité d’un système', crit: [
+          'Procédure complète, rigoureuse, ordonnée et applicable (chronologie, matériel, répétabilité, conditions de test)',
+          'Calibration des appareils, habilitations et certifications des opérateurs préconisées',
+          'Documents faciles à remplir, procès-verbal formalisé'] }
+      ] },
+      { id: 'C3', short: 'Maintenir', title: 'Assurer le maintien en condition opérationnelle d’un système', level: 2, acs: [
+        { code: 'AC33.01', title: 'Proposer une solution de maintenance', crit: [
+          'Décrire le système, ses énergies et technologies (cahier des charges, schémas, plans)',
+          'Identifier les défaillances avec les bons outils : historiques, GMAO, Pareto, Ishikawa, 5M',
+          'Mettre en place un plan de maintenance (AMDEC) avec indicateurs de surveillance',
+          'Mener les travaux d’amélioration et de fiabilisation'] },
+        { code: 'AC33.02', title: 'Évaluer les coûts d’indisponibilité et de maintenance d’un système', crit: [
+          'Exploiter les documents (comptes rendus, historiques, rapports d’incident) et inventorier tous les coûts',
+          'Échanger avec utilisateurs, fournisseurs et clients',
+          'Classer en coûts d’indisponibilité et coûts de maintenance, puis proposer une amélioration'] },
+        { code: 'AC33.03', title: 'Proposer un appui technique aux différents acteurs à l’échelle nationale et internationale', crit: [
+          'Collecter, analyser et synthétiser les informations techniques utiles',
+          'Présenter les avantages et inconvénients de chaque proposition',
+          'Produire des documents compréhensibles et illustrés, à l’écrit comme à l’oral'] }
+      ] },
+      { id: 'C4', short: 'Implanter', title: 'Implanter un système matériel ou logiciel', level: 2, acs: [
+        { code: 'AC34.01', title: 'Produire une procédure d’installation et de mise en service d’un système', crit: [
+          'Notices d’installation et de mise en service en français et en anglais : ressources, compétences, sécurité, étapes, tests',
+          'Notice d’utilisation en plusieurs langues',
+          'Présentation de mise en service claire, avec points de vigilance et sécurité'] },
+        { code: 'AC34.02', title: 'Exécuter la mise en service d’un système en respectant la procédure', crit: [
+          'Respecter la démarche qualité : procédure, tests de mise en service, validation, normes',
+          'Faire une démonstration de mise en service précise et adaptée'] },
+        { code: 'AC34.03', title: 'Produire le dossier de conformité du système en gérant le versionnage', crit: [
+          'Dossier clair et documenté : preuves de conformité, coûts, normes, fonctionnalités face au cahier des charges',
+          'Versionnage cohérent du système et de la documentation, historique commenté'] }
+      ] }
+    ];
+
+    const STATUS = ['Vide', 'En chantier', 'Fait', 'Validé'];
+    const COMPLETION = [0, 50, 75, 100];
+    const KEY = 'pf3-ese-v2';
+    const ILLUSTRATION_TARGET = 6;
+    const allACs = COMPS.flatMap(comp => comp.acs);
+    const byId = id => document.getElementById(id);
+    const views = {
+      home: byId('view-home'), comp: byId('view-comp'), ac: byId('view-ac'),
+      profile: byId('view-profile'), video: byId('view-video')
+    };
+    const blobs = new Map();
+    let state = {};
+    let publication = {};
+    let statusFilter = 'all';
+    let currentAC = null;
+    let saveTimer;
+    let mediaDatabase;
+
+    try {
+      const stored = JSON.parse(localStorage.getItem(KEY) || '{}');
+      if (stored && typeof stored === 'object' && !Array.isArray(stored)) state = stored;
+    } catch {}
+    try {
+      publication = JSON.parse(byId('portfolio-publication').textContent) || {};
+    } catch {}
+
+    function esc(value) {
+      const replacements = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(value).replace(/[&<>"']/g, char => replacements[char]);
+    }
+
+    function urlFor(value) {
+      if (typeof value !== 'string' || !value.trim()) return '';
+      try {
+        const url = new URL(value, document.baseURI);
+        if (url.protocol === 'https:' || url.protocol === 'http:' ||
+            (url.protocol === 'file:' && location.protocol === 'file:')) return url.href;
+      } catch {}
+      return '';
+    }
+
+    function get(code) {
+      const saved = state[code];
+      const shared = publication.acs?.[code] || {};
+      const url = urlFor(shared.pdf);
+      if (saved && Number.isInteger(saved.s) && STATUS[saved.s] !== undefined) {
+        if (url && !saved.pdf) return { ...saved, pdf: { name: 'Justificatif PDF', url }, i: true, s: Math.max(saved.s, shared.s || 0) };
+        return saved;
+      }
+      return {
+        s: Number.isInteger(shared.s) && STATUS[shared.s] !== undefined ? shared.s : 0,
+        i: shared.i === true,
+        text: typeof shared.text === 'string' ? shared.text : '',
+        pdf: url ? { name: 'Justificatif PDF', url } : null
+      };
+    }
+
+    function persist() {
+      clearTimeout(saveTimer);
+      saveTimer = undefined;
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function announceSave(code, success) {
+      if (code !== currentAC) return;
+      const message = byId('saved');
+      message.textContent = success ? 'Enregistré sur cet appareil' : 'Échec de l’enregistrement local';
+      message.dataset.error = String(!success);
+    }
+
+    function acHash(code) {
+      return '#' + code.toLowerCase().replace('.', '-');
+    }
+    function compHash(comp) {
+      return '#' + comp.id.toLowerCase();
+    }
+
+    function battery(status) {
+      const percent = COMPLETION[status];
+      return `
+        <span class="battery-level" data-s="${status}" role="meter" aria-label="Accomplissement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}">
+          <span class="battery-icon" aria-hidden="true"><span class="battery-fill" style="--charge: ${percent}%"></span></span>
+          <span aria-hidden="true">${percent}&nbsp;%</span>
+        </span>`;
+    }
+
+    function row(ac) {
+      const record = get(ac.code);
+      return `
+        <li>
+          <a class="ac-row" href="${acHash(ac.code)}">
+            <span class="ac-code">${ac.code}</span>
+            <span class="ac-title">${esc(ac.title)}</span>
+            <span class="ac-tags">
+              <span class="pill" data-s="${record.s}">${STATUS[record.s]}</span>
+              ${battery(record.s)}
+              ${record.i ? '<span class="illustrated">Illustré</span>' : ''}
+            </span>
+          </a>
+        </li>`;
+    }
+
+    function renderBoard() {
+      const cards = COMPS.map(comp => {
+        const matching = comp.acs.filter(ac => statusFilter === 'all' || String(get(ac.code).s) === statusFilter);
+        if (!matching.length) return '';
+        return `
+          <article class="panel competency" aria-labelledby="board-${comp.id}">
+            <header class="competency-head">
+              <h3 id="board-${comp.id}">
+                <a href="${compHash(comp)}" title="${esc(comp.title)}">
+                  <span class="code-chip">${comp.id}</span>
+                  <span class="competency-name">${comp.short}</span>
+                </a>
+              </h3>
+              <span class="level">Niveau ${comp.level}</span>
+            </header>
+            <ul class="ac-list">${matching.map(row).join('')}</ul>
+          </article>`;
+      }).join('');
+      byId('board-grid').innerHTML = cards || '<p class="panel empty" role="status">Aucun apprentissage avec ce statut.</p>';
+    }
+
+    function renderHome() {
+      const counts = [0, 0, 0, 0];
+      let illustrated = 0;
+      for (const ac of allACs) {
+        const record = get(ac.code);
+        counts[record.s]++;
+        if (record.i) illustrated++;
+      }
+      const covered = COMPS.filter(comp => comp.acs.some(ac => get(ac.code).i)).length;
+      byId('metrics').innerHTML = `
+        <div class="metric"><dt>Apprentissages critiques</dt><dd>${allACs.length}</dd></div>
+        <div class="metric"><dt>AC illustrés</dt><dd>${illustrated} <span>/ ${ILLUSTRATION_TARGET}</span></dd></div>
+        <div class="metric"><dt>Compétences couvertes</dt><dd>${covered} <span>/ ${COMPS.length}</span></dd></div>`;
+      const options = [['all', 'Tous', allACs.length],
+        ...STATUS.map((label, index) => [String(index), label, counts[index]])];
+      byId('filters').innerHTML = options.map(([key, label, count]) => `
+        <button class="filter" type="button" data-filter="${key}" aria-pressed="${statusFilter === key}">
+          ${label} <span class="filter-count">${count}</span>
+        </button>`).join('');
+      renderBoard();
+    }
+    byId('filters').addEventListener('click', event => {
+      const button = event.target.closest('[data-filter]');
+      if (!button) return;
+      statusFilter = button.dataset.filter;
+      for (const option of event.currentTarget.querySelectorAll('button')) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+      renderBoard();
+    });
+
+    function renderComp(comp) {
+      views.comp.innerHTML = `
+        <header class="page-head">
+          <div class="meta-line"><span class="code-chip">${comp.id}</span><span class="level">Niveau ${comp.level}</span></div>
+          <h1 tabindex="-1">${esc(comp.title)}</h1>
+        </header>
+        <section class="panel comp-list" aria-labelledby="comp-ac-title">
+          <h2 id="comp-ac-title">Apprentissages critiques</h2>
+          <ul class="ac-list">${comp.acs.map(row).join('')}</ul>
+        </section>`;
+    }
+
+    function renderAC(comp, ac) {
+      const record = get(ac.code);
+      const options = STATUS.map((label, index) => `
+        <button class="action" type="button" data-s="${index}" aria-pressed="${record.s === index}">${label}</button>`).join('');
+      const criteria = ac.crit.map(criterion => `<li>${esc(criterion)}</li>`).join('');
+      views.ac.innerHTML = `
+        <header class="page-head">
+          <div class="meta-line"><span class="code-chip">${ac.code}</span><span class="level">Niveau ${comp.level}</span></div>
+          <h1 tabindex="-1">${esc(ac.title)}</h1>
+          <p><a href="${compHash(comp)}">${comp.id} · ${esc(comp.title)}</a></p>
+        </header>
+        <div class="detail-grid">
+          <div class="stack">
+            <section class="panel block" aria-labelledby="draft-title">
+              <div class="field-head">
+                <h2 id="draft-title"><label for="draft">Ma rédaction</label></h2>
+                <span class="saved" id="saved" role="status"></span>
+              </div>
+              <textarea id="draft"></textarea>
+              <div class="count-row">
+                <span id="word-count"></span>
+              </div>
+            </section>
+            <section class="panel block" aria-labelledby="pdf-title">
+              <h2 id="pdf-title">Justificatif PDF</h2>
+              <div id="pdf-zone"></div>
+            </section>
+          </div>
+          <div class="stack">
+            <section class="panel block" aria-labelledby="status-title">
+              <div class="field-head">
+                <h2 id="status-title">Avancement</h2>
+                <div id="ac-battery" aria-live="polite">${battery(record.s)}</div>
+              </div>
+              <div class="status-options" id="status-options" role="group" aria-labelledby="status-title">${options}</div>
+              <label class="check"><input type="checkbox" id="illustrated" ${record.i ? 'checked' : ''}> Illustré dans le portfolio</label>
+            </section>
+            <section class="panel block" aria-labelledby="criteria-title">
+              <h2 id="criteria-title">Critères d’évaluation</h2>
+              <ul class="criteria">${criteria}</ul>
+            </section>
+          </div>
+        </div>`;
+
+      const draft = byId('draft');
+      function updateWordCount() {
+        const value = draft.value.trim();
+        const words = value ? value.split(/\s+/).length : 0;
+        byId('word-count').textContent = `${words} mot${words > 1 ? 's' : ''}`;
+      }
+      function saveRecord() {
+        state[ac.code] = record;
+        announceSave(ac.code, persist());
+      }
+
+      draft.value = record.text || '';
+      updateWordCount();
+      draft.addEventListener('input', () => {
+        record.text = draft.value;
+        state[ac.code] = record;
+        updateWordCount();
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveRecord, 250);
+      });
+      byId('status-options').addEventListener('click', event => {
+        const button = event.target.closest('[data-s]');
+        if (!button) return;
+        record.s = Number(button.dataset.s);
+        byId('ac-battery').innerHTML = battery(record.s);
+        for (const option of event.currentTarget.querySelectorAll('button')) {
+          option.setAttribute('aria-pressed', String(option === button));
+        }
+        saveRecord();
+      });
+      byId('illustrated').addEventListener('change', event => {
+        record.i = event.target.checked;
+        saveRecord();
+      });
+      renderPdf(ac.code, record);
+    }
+
+    function renderPdf(code, record) {
+      if (currentAC !== code) return;
+      const zone = byId('pdf-zone');
+      const pdf = record.pdf;
+      if (pdf) {
+        if (!blobs.has(code) && pdf.data) {
+          try {
+            const binary = atob(pdf.data.split(',')[1]);
+            const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+            blobs.set(code, URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })));
+          } catch {}
+        }
+        const url = blobs.get(code) || urlFor(pdf.url);
+        const note = !url ? 'Redépose le PDF pour l’ouvrir.' : pdf.note || '';
+        zone.innerHTML = `
+          <div class="file-card">
+            <strong class="file-name">${esc(pdf.name)}</strong>
+            <div class="file-actions">
+              ${url ? `<a class="action action-primary" href="${esc(url)}" target="_blank" rel="noopener">Ouvrir le PDF</a>` : ''}
+              <button class="action" type="button" id="remove-pdf">Retirer</button>
+            </div>
+          </div>
+          ${note ? `<p class="note">${esc(note)}</p>` : ''}`;
+        byId('remove-pdf').addEventListener('click', () => {
+          if (blobs.has(code)) URL.revokeObjectURL(blobs.get(code));
+          blobs.delete(code);
+          record.pdf = null;
+          state[code] = record;
+          announceSave(code, persist());
+          renderPdf(code, record);
+          byId('pdf-input').focus();
+        });
+        return;
+      }
+
+      zone.innerHTML = `
+        <label class="drop" id="pdf-drop">
+          <strong>Choisir un PDF</strong>
+          <input type="file" id="pdf-input" accept="application/pdf,.pdf" aria-describedby="pdf-error">
+        </label>
+        <p class="error note" id="pdf-error" role="status" hidden></p>`;
+      const drop = byId('pdf-drop');
+      const input = byId('pdf-input');
+      for (const eventName of ['dragenter', 'dragover', 'dragleave', 'drop']) {
+        drop.addEventListener(eventName, event => {
+          event.preventDefault();
+          drop.classList.toggle('over', eventName === 'dragenter' || eventName === 'dragover');
+          if (eventName === 'drop') attachPdf(code, record, event.dataTransfer.files[0]);
+        });
+      }
+      input.addEventListener('change', () => attachPdf(code, record, input.files[0]));
+    }
+
+    function attachPdf(code, record, file) {
+      if (!file) return;
+      if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
+        const error = byId('pdf-error');
+        error.hidden = false;
+        error.textContent = 'Choisis un fichier au format PDF.';
+        return;
+      }
+
+      const pdf = { name: file.name, size: file.size, data: null };
+      const reader = new FileReader();
+      if (blobs.has(code)) URL.revokeObjectURL(blobs.get(code));
+      blobs.set(code, URL.createObjectURL(file));
+      record.pdf = pdf;
+      state[code] = record;
+      renderPdf(code, record);
+
+      function finish(data) {
+        if (record.pdf !== pdf) return;
+        pdf.data = data;
+        const saved = data && persist();
+        if (!saved) {
+          pdf.data = null;
+          persist();
+          pdf.note = 'PDF disponible pour cette session. Le navigateur n’a pas pu conserver le fichier.';
+        }
+        announceSave(code, Boolean(saved));
+        renderPdf(code, record);
+      }
+      reader.addEventListener('load', () => finish(reader.result));
+      reader.addEventListener('error', () => finish(null));
+      reader.readAsDataURL(file);
+    }
+
+    function populateProfile() {
+      const skills = Array.isArray(publication.savoirEtre) ?
+        publication.savoirEtre.filter(skill => typeof skill === 'string' && skill.trim()) : [];
+      if (skills.length) {
+        byId('soft-skills').innerHTML = skills.map(skill => `<li>${esc(skill)}</li>`).join('');
+        byId('soft-skills').hidden = false;
+        byId('skills-placeholder').hidden = true;
+      }
+    }
+
+    function openMediaDatabase() {
+      if (!mediaDatabase) {
+        mediaDatabase = new Promise((resolve, reject) => {
+          const request = indexedDB.open('pf3-ese-media', 1);
+          request.onupgradeneeded = () => request.result.createObjectStore('files');
+          request.onerror = () => reject(request.error);
+          request.onsuccess = () => {
+            const database = request.result;
+            database.onversionchange = () => {
+              database.close();
+              mediaDatabase = undefined;
+            };
+            resolve(database);
+          };
+        }).catch(error => {
+          mediaDatabase = undefined;
+          throw error;
+        });
+      }
+      return mediaDatabase;
+    }
+
+    async function mediaRequest(mode, action) {
+      const database = await openMediaDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction('files', mode);
+        transaction.onabort = () => reject(transaction.error);
+        const request = action(transaction.objectStore('files'));
+        transaction.oncomplete = () => resolve(request.result);
+      });
+    }
+
+    async function setupMedia(kind) {
+      const isVideo = kind === 'video';
+      const sharedUrl = urlFor(publication[kind]);
+      const sharedVideo = isVideo && sharedUrl && /\.(?:mp4|webm|ogv|mov|m4v)$/i.test(new URL(sharedUrl).pathname);
+      const player = isVideo ? byId('video-player') : null;
+      const playbackError = isVideo ? byId('video-playback-error') : null;
+      const input = byId(kind + '-input');
+      const drop = byId(kind + '-drop');
+      const link = byId(kind + '-link');
+      const remove = byId(kind + '-remove');
+      const feedback = byId(kind + '-feedback');
+      let objectUrl = '';
+      let stored = false;
+
+      function report(message, error = false) {
+        feedback.textContent = message;
+        feedback.hidden = !message;
+        feedback.classList.toggle('error', error);
+      }
+
+      function render(file) {
+        const previousUrl = objectUrl;
+        objectUrl = file ? URL.createObjectURL(file) : '';
+        const url = objectUrl || sharedUrl;
+        const usePlayer = isVideo && (Boolean(file) || sharedVideo);
+        if (player) {
+          if (usePlayer) player.src = url;
+          else if (player.hasAttribute('src')) {
+            player.removeAttribute('src');
+            player.load();
+          }
+          player.hidden = !usePlayer;
+          playbackError.hidden = true;
+        }
+        link.hidden = !url || usePlayer;
+        if (link.hidden) link.removeAttribute('href');
+        else link.href = url;
+        byId(kind + '-current').hidden = isVideo ? !file : !url;
+        byId(kind + '-name').textContent = file?.name || 'CV du portfolio';
+        byId(kind + '-choose').textContent = file
+          ? (isVideo ? 'Remplacer ma vidéo' : 'Remplacer mon CV')
+          : (isVideo ? 'Déposer ma vidéo' : 'Déposer mon CV');
+        remove.hidden = !file;
+        if (previousUrl) URL.revokeObjectURL(previousUrl);
+      }
+
+      function setBusy(busy) {
+        input.disabled = busy;
+        remove.disabled = busy;
+      }
+
+      async function add(file) {
+        if (!file || input.disabled) return;
+        const valid = isVideo
+          ? file.type.startsWith('video/') || /\.(?:mp4|webm|mov|m4v|ogv)$/i.test(file.name)
+          : file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        if (!file.size || !valid) {
+          report(isVideo ? 'Choisis un fichier vidéo valide.' : 'Choisis un fichier PDF valide.', true);
+          return;
+        }
+        setBusy(true);
+        report('Enregistrement en cours…');
+        try {
+          await mediaRequest('readwrite', store => store.put(file, kind));
+          stored = true;
+          report(isVideo ? 'Vidéo enregistrée dans ce navigateur.' : 'CV enregistré dans ce navigateur.');
+        } catch {
+          report('Aperçu disponible pour cette session. Le navigateur n’a pas pu conserver ce fichier.', true);
+        } finally {
+          render(file);
+          setBusy(false);
+        }
+      }
+
+      input.addEventListener('change', () => {
+        const file = input.files[0];
+        input.value = '';
+        add(file);
+      });
+      for (const name of ['dragenter', 'dragover', 'dragleave', 'drop']) {
+        drop.addEventListener(name, event => {
+          event.preventDefault();
+          drop.classList.toggle('over', !input.disabled && (name === 'dragenter' || name === 'dragover'));
+          if (name === 'drop') add(event.dataTransfer.files[0]);
+        });
+      }
+      remove.addEventListener('click', async () => {
+        setBusy(true);
+        try {
+          if (stored) await mediaRequest('readwrite', store => store.delete(kind));
+          stored = false;
+          render(null);
+          report(isVideo ? 'Vidéo retirée.' : 'CV retiré.');
+          setBusy(false);
+          input.focus();
+        } catch {
+          report('Le navigateur n’a pas pu retirer le fichier.', true);
+          setBusy(false);
+        }
+      });
+      if (player) player.addEventListener('error', () => { playbackError.hidden = player.hidden; });
+
+      render(null);
+      setBusy(true);
+      try {
+        const file = await mediaRequest('readonly', store => store.get(kind));
+        if (file) {
+          stored = true;
+          render(file);
+        }
+      } catch {
+        report('Le stockage local est indisponible. Les fichiers déposés seront visibles pendant cette session.', true);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    function route(focusHeading = false) {
+      if (saveTimer !== undefined) announceSave(currentAC, persist());
+      const hash = location.hash.toLowerCase();
+      const ac = allACs.find(item => acHash(item.code) === hash);
+      const comp = ac ? COMPS.find(item => item.acs.includes(ac)) : COMPS.find(item => compHash(item) === hash);
+      let page = 'home';
+      let navKey = 'home';
+      let title = 'Tableau de bord';
+      const crumbs = [];
+      currentAC = ac?.code || null;
+
+      if (comp) {
+        navKey = comp.id;
+        const compLabel = `${comp.id} · ${comp.short}`;
+        if (ac) {
+          page = 'ac';
+          title = ac.code;
+          crumbs.push(`<a href="${compHash(comp)}">${compLabel}</a>`);
+          renderAC(comp, ac);
+        } else {
+          page = 'comp';
+          title = compLabel;
+          renderComp(comp);
+        }
+      } else if (['#profil', '#cv'].includes(hash)) {
+        page = navKey = 'profile';
+        title = 'Profil et CV';
+      } else if (hash === '#video') {
+        page = navKey = 'video';
+        title = 'Capsule vidéo';
+      } else {
+        renderHome();
+      }
+
+      if (page !== 'video' && !views.video.hidden) byId('video-player').pause();
+      Object.entries(views).forEach(([key, view]) => { view.hidden = key !== page; });
+      for (const link of document.querySelectorAll('[data-nav]')) {
+        if (link.dataset.nav === navKey) link.setAttribute('aria-current', page === 'ac' ? 'location' : 'page');
+        else link.removeAttribute('aria-current');
+      }
+      const sep = '<span aria-hidden="true">/</span>';
+      byId('crumbs').innerHTML = page === 'home'
+        ? '<span>Portfolio de compétences</span>'
+        : ['<a href="#">Tableau de bord</a>', ...crumbs, `<span aria-current="page">${title}</span>`].join(sep);
+      document.title = `${title} · Matthieu INAL`;
+
+      if (focusHeading) views[page].querySelector('h1').focus({ preventScroll: true });
+      if (['#cv', '#dashboard'].includes(hash)) document.querySelector(hash).scrollIntoView();
+      else window.scrollTo(0, 0);
+    }
+
+    byId('competency-nav').innerHTML = '<p class="nav-caption">Compétences</p>' + COMPS.map(comp => `
+      <a class="nav-link" href="${compHash(comp)}" data-nav="${comp.id}">
+        <span class="nav-code">${comp.id}</span> ${comp.short}
+      </a>`).join('');
+    byId('skip-link').addEventListener('click', event => {
+      event.preventDefault();
+      byId('contenu').focus();
+    });
+    populateProfile();
+    setupMedia('cv');
+    setupMedia('video');
+    window.addEventListener('hashchange', () => route(true));
+    window.addEventListener('pagehide', () => {
+      if (saveTimer !== undefined) persist();
+    });
+    route();
+  })();
+  </script>
+</body>
+</html>
