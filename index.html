@@ -403,11 +403,17 @@
        Statuts s : 0 = Vide, 1 = En chantier, 2 = Fait, 3 = Validé. i = AC illustré. -->
   <script type="application/json" id="portfolio-publication">
   {
-    "cv": "",
-    "savoirEtre": [],
-    "video": "",
-    "acs": {}
+  "cv": "",
+  "savoirEtre": [],
+  "video": "",
+  "acs": {
+    "AC32.01": {
+      "s": 2,
+      "i": true,
+      "pdf": "preuves/ac32-01.pdf"
+    }
   }
+}
   </script>
   <script>
   (() => {
@@ -511,10 +517,12 @@
 
     function get(code) {
       const saved = state[code];
-      if (saved && Number.isInteger(saved.s) && STATUS[saved.s] !== undefined) return saved;
-
       const shared = publication.acs?.[code] || {};
       const url = urlFor(shared.pdf);
+      if (saved && Number.isInteger(saved.s) && STATUS[saved.s] !== undefined) {
+        if (url && !saved.pdf) return { ...saved, pdf: { name: 'Justificatif PDF', url }, i: true, s: Math.max(saved.s, shared.s || 0) };
+        return saved;
+      }
       return {
         s: Number.isInteger(shared.s) && STATUS[shared.s] !== undefined ? shared.s : 0,
         i: shared.i === true,
